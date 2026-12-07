@@ -5,11 +5,10 @@ from decimal import Decimal
 from django.db.models.signals import pre_save, post_save
 
 User = settings.AUTH_USER_MODEL
-# Create your models here.
-def upload_image_path(filepath):
-    base_name = os.path.basename(filepath)
-    name, ext = os.path.splitext(base_name)
-    return name, ext
+
+def upload_image_path(instance, filename):
+    base_name = os.path.basename(filename)
+    return f"products/{base_name}"
 
 class Product(models.Model):
     user = models.ForeignKey(User, blank=True, null=True, on_delete=models.SET_NULL)

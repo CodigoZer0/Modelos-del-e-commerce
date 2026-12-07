@@ -30,7 +30,8 @@ class Address(models.Model):
     def get_short_address(self):
         for_name = self.name
         if self.nickname:
-            for_name = "{self.nickname} | {for_name}"
-        return "{for_name} {self.address_line_1}, {self.city}"
+            for_name = f"{self.nickname} | {for_name}"
+        return f"{for_name} {self.address_line_1}, {self.city}"
     def get_address(self):
-        return "{for_name}\n{self.address_line_1}\n{self.address_line_1}\n{self.city}\n{self.state}, {self.postal_code}\n{self.country}"
+        for_name = self.name
+        return f"{for_name}\n{self.address_line_1}\n{self.address_line_2}\n{self.city}\n{self.state}, {self.postal_code}\n{self.country}"

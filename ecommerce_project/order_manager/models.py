@@ -41,7 +41,7 @@ class OrderManager(models.Manager):
         return self.get_queryset().by_request(request)
 
     def new_or_get(self, billing_profile, cart_obj):
-        crated = False
+        created = False
         qs = self.get_queryset().filter(
             billing_profile=billing_profile,
             cart=cart_obj,
